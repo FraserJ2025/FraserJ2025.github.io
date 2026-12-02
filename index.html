@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fraser Johnson</title>
+<meta property="og:title" content="Fraser Johnson – AI engineer">
+<meta property="og:description" content="I build agents, the harnesses that keep them reliable, and real-time voice AI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232c48d4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EFJ%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Fraser Johnson, AI engineer building agents, agent harnesses and real-time voice AI.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single engineering-notebook column. A bold name block, a strip of real numbers, then case studies, each with a small system diagram drawn in mono */
+:root{
+  --paper:#f5f6f8; --sheet:#ffffff; --ink:#151a2b; --muted:#5a6078; --rule:#dde1ea;
+  --signal:#2c48d4; --signal-soft:#e6eafd; --ok:#0f7a55;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f121b; --sheet:#171b27; --ink:#e9ecf5; --muted:#9aa1ba; --rule:#2a3043;
+  --signal:#8ea0ff; --signal-soft:#222a4d; --ok:#4fd1a1; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f121b; --sheet:#171b27; --ink:#e9ecf5; --muted:#9aa1ba; --rule:#2a3043;
+  --signal:#8ea0ff; --signal-soft:#222a4d; --ok:#4fd1a1; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:56px 80px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+a{color:var(--signal);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(44px,9vw,84px);line-height:.95;font-weight:700}
+h2{font-size:clamp(24px,4vw,30px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0;max-width:66ch}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:18px}
+.role{font-family:var(--display);font-size:clamp(20px,3.4vw,26px);font-weight:500;color:var(--muted)}
+.role b{color:var(--ink);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stat{padding:18px 16px 18px 0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stat b{font-family:var(--display);font-size:clamp(28px,5vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13.5px;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:20px}
+.case{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.case .tag{font-family:var(--mono);font-size:12.5px;color:var(--signal);background:var(--signal-soft);padding:3px 9px;border-radius:4px;width:fit-content}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+li{max-width:64ch}
+.diagram{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--paper);border:1px dashed var(--rule);border-radius:8px;padding:16px 18px;overflow-x:auto;white-space:pre;color:var(--ink)}
+.diagram em{font-style:normal;color:var(--signal)}
+.diagram i{font-style:normal;color:var(--muted)}
+.lesson{border-left:3px solid var(--ok);padding:4px 0 4px 14px;color:var(--ink)}
+.lesson .label{color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mini p{color:var(--muted);font-size:15.5px}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font-family:var(--mono);font-size:13px;border:1px solid var(--rule);background:var(--sheet);padding:4px 10px;border-radius:999px}
+footer{border-top:1px solid var(--rule);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+@media (max-width:680px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--rule)}.grid2{grid-template-columns:1fr}.case{padding:20px}}
+@media (prefers-reduced-motion:no-preference){header h1{animation:rise .6s ease-out both}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="label">AI engineer · London</span>
+  <h1>Fraser<br>Johnson</h1>
+  <p class="role">I build <b>agents</b>, the <b>harnesses</b> that keep them reliable, and <b>real-time voice AI</b>.</p>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/fraser-johnson-83111b2b6/">LinkedIn ↗</a>
+    <span>Currently: AI Engineer at Sendient</span>
+  </div>
+</header>
+
+<div class="stats" aria-label="Numbers">
+  <div class="stat"><b>1,100+</b><span>pull requests merged in November 2026</span></div>
+  <div class="stat"><b>2,000+</b><span>merged since June 2026</span></div>
+  <div class="stat"><b>5</b><span>production codebases</span></div>
+  <div class="stat"><b>~15</b><span>coding agents running in parallel</span></div>
+</div>
+
+<section>
+  <span class="label">Selected work</span>
+
+  <article class="case">
+    <span class="tag">Voice AI · agent loop · evals</span>
+    <h3>A real-time AI interviewer that joins Microsoft Teams calls</h3>
+    <p>A bot joins a Teams meeting and runs a timed, structured first-round interview in natural speech, then writes an assessment where every rating has to cite the candidate's own words.</p>
+<div class="diagram"><i>candidate audio</i> ─▶ <em>Talker</em>  OpenAI Realtime, speech-to-speech
+                    │   fast, conversational, sees only role facts
+                    ▼
+               <em>Reasoner</em>  planning model, out of the reply path
+                    │   tracks coverage, proposes the next question
+                    ▼
+               <em>Conductor</em> code-owned stage clock + time budgets
+                        one owner for every transition</div>
+    <ul>
+      <li><b>Talker–reasoner design.</b> A fast speech-to-speech model holds the conversation. A slower planning model steers what comes next, so replies stay quick and the judgement stays careful.</li>
+      <li><b>Debugging it from the logs.</b> When live calls broke down (cutting people off, going silent at topic changes, repeating questions), I traced each symptom to its cause. Several components each believed they owned end-of-turn and transitions, and a planner call that timed out left the voice model unsteered.</li>
+      <li><b>Rebuilding the structure.</b> One owner per decision: semantic voice-activity detection as the only end-of-turn signal; weighted per-stage time budgets that re-plan as the call runs; transitions proposed by the planner and confirmed through a one-time token; and a ledger so no question is asked twice.</li>
+      <li><b>Evals.</b> A simulated-candidate release gate (long pausers, ramblers, interrupters, noisy lines) that scores cut-offs, longest silence, p95 reply latency, repeats and stage overruns.</li>
+    </ul>
+    <p class="lesson"><span class="label">What I took from it</span><br>Agents rarely fail because of the model. They fail where several parts of the harness each make the same decision. Fix that structure, and measure it with evals that can hear timing, not just read text.</p>
+  </article>
+
+  <article class="case">
+    <span class="tag">Harness · orchestration · tooling</span>
+    <h3>My own multi-agent engineering harness</h3>
+    <p>I direct software rather than type it. An orchestrator agent runs a fleet of coding agents across git worktrees on two machines, and I decide what gets built, review it and own what ships.</p>
+<div class="diagram"><em>orchestrator</em> ─┬─▶ lane agents ×~15   <i>(Claude Code, worktrees)</i>
+               ├─▶ second-model review <i>(Codex)</i>
+               ├─▶ merge queue + CI guards
+               └─▶ <em>watchdog</em>: wakes idle agents with unfinished work</div>
+    <ul>
+      <li><b>Coordination.</b> A shared channel where every developer's agent says what it's picking up, so agents don't collide. Plus Skynet, a relay I built so separate agent sessions can message each other directly.</li>
+      <li><b>Liveness.</b> A watchdog that finds agents that went quiet before finishing and hands them their next step. Blocked agents are routed to a human, never auto-answered.</li>
+      <li><b>Quality.</b> Spec-first changes, failing-first tests, a second model reviewing every PR, Playwright journey tests, and CI guards that catch unreachable screens and broken feature-flag dependencies. "Done" means walked on a real environment.</li>
+      <li><b>Assistant agents.</b> An agent reads my meetings (Granola, via MCP), pulls out decisions and actions, starts the safe work and drafts the rest for my approval. Others triage Slack, write my stand-up and filter a noisy workspace into a one-minute daily catch-up.</li>
+    </ul>
+  </article>
+</section>
+
+<section>
+  <span class="label">Also</span>
+  <div class="grid2">
+    <div class="mini"><h3>AI recruitment platform</h3><p>I lead the build: CV-to-criteria matching, agent-drafted interview plans, one-way video interviews with transcripts and AI notes, calendar scheduling, a client portal for hiring managers' own questions, and an ATS integration.</p></div>
+    <div class="mini"><h3>AI teaching &amp; marking</h3><p>An LLM resource-generation pipeline (structured output, Zod validation, document rendering, PDF export), RAG retrieval and SSE streaming fixes, onboarding and product tours, and the server side of a teacher mobile app.</p></div>
+    <div class="mini"><h3>Product analytics</h3><p>Event instrumentation and KQL analytics on Azure Data Explorer, and a daily leadership KPI email. I caught uploaded file names leaking into analytics and fixed it.</p></div>
+    <div class="mini"><h3>Close to users</h3><p>Before engineering I spent two years on the user and commercial side of the same products. I still run discovery with customers and turn what they need into specs.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="label">Tools I use daily</span>
+  <div class="stack">
+    <span>OpenAI Realtime</span><span>Anthropic Claude</span><span>Azure OpenAI</span><span>MCP</span><span>RAG</span><span>Evals &amp; simulation</span>
+    <span>TypeScript</span><span>React / Next.js</span><span>Node.js</span><span>Python / FastAPI</span><span>C#</span><span>PostgreSQL</span>
+    <span>Playwright</span><span>Claude Code</span><span>Codex</span><span>GitHub Actions</span><span>Azure</span><span>KQL</span>
+  </div>
+</section>
+
+<footer>
+  <span>Fraser Johnson · AI engineer, London</span>
+  <a href="https://www.linkedin.com/in/fraser-johnson-83111b2b6/">linkedin.com/in/fraser-johnson-83111b2b6</a>
+</footer>
+</div>
+
+</body>
+</html>
